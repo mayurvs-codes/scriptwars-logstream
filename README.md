@@ -4,7 +4,11 @@ Script Wars 2026 · Task 04 · Pure vanilla HTML, CSS and JavaScript. No librari
 
 **Live demo:** https://mayurvs-codes.github.io/scriptwars-logstream/  
 
-![Screenshot](docs/screenshot.png)
+**Screenshots:**
+
+| Search with highlighted match (stream paused) | ERROR-only filter, scrolled up, Jump to Latest |
+|---|---|
+| ![Search](docs/search.png) | ![Filter](docs/filter-scrolled.png) |
 
 
 ## What it does
