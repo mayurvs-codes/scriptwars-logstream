@@ -2,8 +2,10 @@
 
 Script Wars 2026 · Task 04 · Pure vanilla HTML, CSS and JavaScript. No libraries.
 
-**Live demo:** _add URL after deploy_  
-**Screenshots:** see `docs/`
+**Live demo:** https://mayurvs-codes.github.io/scriptwars-logstream/  
+
+![Screenshot](docs/screenshot.png)
+
 
 ## What it does
 - Loads **50,000** logs at start, then streams **25 new logs per second**.
