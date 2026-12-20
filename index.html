@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LogStream 50K — Zero-Jank Virtualized Terminal</title>
+  <meta name="description" content="50,000 logs plus a live stream at 25 per second, rendered with never more than 60 DOM rows.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23081018'/%3E%3Cpath d='M3 5h10M3 8h7M3 11h9' stroke='%2339ff9a' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Log<span>Stream</span> 50K</h1>
+      <div class="stats" aria-label="Live statistics">
+        <div><dt>Total logs</dt><dd id="stat-total">0</dd></div>
+        <div><dt>Filtered</dt><dd id="stat-filtered">0</dd></div>
+        <div><dt>DOM nodes</dt><dd id="stat-dom">0</dd></div>
+        <div><dt>Stream</dt><dd id="stat-stream">live</dd></div>
+      </div>
+    </header>
+
+    <form class="toolbar" id="toolbar" role="search" onsubmit="return false">
+      <fieldset class="levels">
+        <legend class="sr">Log levels</legend>
+        <label class="chip info"><input type="checkbox" value="INFO" checked> INFO</label>
+        <label class="chip warn"><input type="checkbox" value="WARN" checked> WARN</label>
+        <label class="chip error"><input type="checkbox" value="ERROR" checked> ERROR</label>
+        <label class="chip debug"><input type="checkbox" value="DEBUG" checked> DEBUG</label>
+      </fieldset>
+
+      <div class="search">
+        <label class="sr" for="query">Search logs</label>
+        <input id="query" type="search" placeholder="Search keyword…  (Enter = next, Shift+Enter = previous)" autocomplete="off" spellcheck="false">
+        <label class="regex"><input id="regex" type="checkbox"> Regex</label>
+        <button type="button" id="prev" aria-label="Previous match">▲ Prev</button>
+        <button type="button" id="next" aria-label="Next match">▼ Next</button>
+        <output id="match-count" aria-live="polite">0 matches</output>
+      </div>
+
+      <button type="button" id="pause" aria-pressed="false">⏸ Pause stream</button>
+    </form>
+    <p id="query-error" class="error-msg" role="alert" hidden></p>
+
+    <section class="terminal" aria-label="Log viewer">
+      <div id="viewport" class="viewport" tabindex="0" role="region" aria-label="Logs. Scroll to browse.">
+        <div id="spacer" class="spacer">
+          <div id="rows" class="rows"></div>
+        </div>
+      </div>
+      <button type="button" id="jump" class="jump" hidden>↓ Jump to Latest</button>
+    </section>
+
+    <footer>Vanilla HTML · CSS · JS · windowed virtualization · Script Wars 2026</footer>
+  </main>
+
+  <script src="generator.js"></script>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
